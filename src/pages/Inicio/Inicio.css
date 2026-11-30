@@ -1,0 +1,135 @@
+
+.pantalla {
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #1f2937;
+}
+.titulo {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 28px 0 8px;
+}
+.titulo::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: #2563eb;
+  border-radius: 2px;
+  margin: 8px auto 0;
+}
+
+
+.header {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, .08);
+}
+.header h1 {
+  color: #1e3a8a;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0;
+}
+.logo { height: 46px; }
+.btn-admin {
+  background: #2563eb;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+  transition: background .2s;
+}
+.btn-admin:hover { background: #1d4ed8; }
+
+
+.barra {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 18px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  justify-content: center;
+}
+.barra button {
+  background: #fff;
+  border: 1px solid #d1d9e6;
+  color: #475569;
+  font-weight: 600;
+  font-size: .8rem;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .2s;
+}
+.barra button:hover { border-color: #2563eb; color: #2563eb; }
+.barra .activo {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.barra .activo:hover { color: #fff; }
+
+
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 16px 24px 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.tarjeta {
+  width: 220px;
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+  transition: transform .2s, box-shadow .2s;
+}
+.tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .12);
+}
+.cuadro {
+  padding: 18px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 90px;
+}
+.cuadro strong {
+  align-self: flex-start;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: .7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.cuadro span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+.tarjeta p {
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid #eef1f7;
+  font-size: .8rem;
+  color: #64748b;
+}
