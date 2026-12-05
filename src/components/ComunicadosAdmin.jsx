@@ -14,6 +14,8 @@ export default function ComunicadosAdmin() {
   const [form, setForm] = useState(VACIO);
   const [msg, setMsg] = useState('');
 
+  const hoy = new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD
+
   const cargar = () => getMisComunicados().then(d => Array.isArray(d) && setLista(d));
 
   useEffect(() => {
@@ -60,8 +62,10 @@ export default function ComunicadosAdmin() {
                placeholder="Título (ej: Llegada del gas)" required />
         <textarea name="contenido" value={form.contenido} onChange={cambiar}
                   placeholder="Detalles del aviso" rows="3" required />
+
         <label>Día de la actividad</label>
         <input type="date" name="fecha_actividad" value={form.fecha_actividad}
+               min={form.urgente ? hoy : undefined}
                onChange={cambiar} required />
 
         <label className="com-check">

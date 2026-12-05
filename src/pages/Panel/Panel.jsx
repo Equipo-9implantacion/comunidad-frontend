@@ -5,13 +5,15 @@ import ComunicadosAdmin from '../../components/ComunicadosAdmin';
 import UsuariosAdmin from '../../components/UsuariosAdmin';
 import CensoAdmin from '../../components/CensoAdmin';
 import ServiciosAdmin from '../../components/ServiciosAdmin';
+import PostulacionesAdmin from '../../components/PostulacionesAdmin';
+import MiCuenta from '../../components/MiCuenta';
 import './Panel.css';
 
 const MENU = {
-  administrador: ['Inicio', 'Comunicados', 'Censo', 'Servicios', 'Usuarios', 'Postulaciones', 'Reportes'],
-  vocero: ['Inicio', 'Comunicados', 'Censo', 'Servicios'],
+  administrador: ['Inicio', 'Comunicados', 'Censo', 'Servicios', 'Usuarios', 'Postulaciones', 'Reportes', 'Mi cuenta'],
+  vocero: ['Inicio', 'Comunicados', 'Censo', 'Servicios', 'Mi cuenta'],
 };
-const LISTOS = ['Inicio', 'Comunicados', 'Censo', 'Servicios', 'Usuarios'];
+const LISTOS = ['Inicio', 'Comunicados', 'Censo', 'Servicios', 'Usuarios', 'Postulaciones', 'Mi cuenta'];
 
 export default function Panel() {
   const navigate = useNavigate();
@@ -51,6 +53,8 @@ export default function Panel() {
         {seccion === 'Censo' && <CensoAdmin />}
         {seccion === 'Servicios' && <ServiciosAdmin />}
         {seccion === 'Usuarios' && <UsuariosAdmin />}
+        {seccion === 'Postulaciones' && <PostulacionesAdmin />}
+        {seccion === 'Mi cuenta' && <MiCuenta />}
         {!LISTOS.includes(seccion) && (
           <p>Aquí va el módulo de {seccion?.toLowerCase()} (próximamente).</p>
         )}

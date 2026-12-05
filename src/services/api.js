@@ -48,3 +48,23 @@ export const crearNecesidad = (datos) => enviar('/necesidades', 'POST', datos);
 export const cambiarEstadoNecesidad = (id) => enviar(`/necesidades/${id}/estado`, 'PATCH');
 export const getDashboard = () => get('/dashboard');
 export const getAvisos = () => fetch(`${API}/avisos`).then(r => r.json());
+export const cambiarMiClave = (actual, nueva) =>
+  enviar('/cuenta/clave', 'PATCH', { actual, nueva });
+export const restablecerClave = (id, nueva) =>
+  enviar(`/usuarios/${id}/clave`, 'PATCH', { nueva });
+export const enviarPostulacion = (datos) =>
+  fetch(`${API}/postulaciones`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos),
+  }).then(r => r.json());
+
+export const consultarPostulacion = (cedula) =>
+  fetch(`${API}/postulaciones/estado?cedula=${encodeURIComponent(cedula)}`)
+    .then(r => r.json());
+
+export const getPostulaciones = () => get('/postulaciones');
+export const aprobarPostulacion = (id) => enviar(`/postulaciones/${id}/aprobar`, 'PATCH');
+export const rechazarPostulacion = (id, respuesta) =>
+  enviar(`/postulaciones/${id}/rechazar`, 'PATCH', { respuesta });
+
