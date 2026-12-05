@@ -1,9 +1,9 @@
-
 export default function TarjetaComunicado({ comunicado }) {
-  const { voceria, titulo, fecha_actividad } = comunicado;
+  const { voceria, titulo, fecha_actividad, urgente } = comunicado;
   return (
-    <article className="tarjeta">
+    <article className={`tarjeta ${urgente ? 'urgente' : ''}`}>
       <div className="cuadro">
+        {urgente && <em className="tag-urgente">⚠ Urgente</em>}
         <strong>{voceria}</strong>
         <span>{titulo}</span>
       </div>

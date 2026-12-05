@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Dashboard from '../../components/Dashboard';
 import ComunicadosAdmin from '../../components/ComunicadosAdmin';
 import UsuariosAdmin from '../../components/UsuariosAdmin';
+import CensoAdmin from '../../components/CensoAdmin';
+import ServiciosAdmin from '../../components/ServiciosAdmin';
 import './Panel.css';
 
 const MENU = {
-  administrador: ['Comunicados', 'Vocerías', 'Usuarios', 'Calles', 'Censo', 'Postulaciones', 'Reportes'],
-  vocero: ['Comunicados', 'Censo'],
+  administrador: ['Inicio', 'Comunicados', 'Censo', 'Servicios', 'Usuarios', 'Postulaciones', 'Reportes'],
+  vocero: ['Inicio', 'Comunicados', 'Censo', 'Servicios'],
 };
+const LISTOS = ['Inicio', 'Comunicados', 'Censo', 'Servicios', 'Usuarios'];
 
 export default function Panel() {
   const navigate = useNavigate();
@@ -42,9 +46,12 @@ export default function Panel() {
 
       <main className="panel-contenido">
         <h1>{seccion}</h1>
+        {seccion === 'Inicio' && <Dashboard />}
         {seccion === 'Comunicados' && <ComunicadosAdmin />}
+        {seccion === 'Censo' && <CensoAdmin />}
+        {seccion === 'Servicios' && <ServiciosAdmin />}
         {seccion === 'Usuarios' && <UsuariosAdmin />}
-        {!['Comunicados', 'Usuarios'].includes(seccion) && (
+        {!LISTOS.includes(seccion) && (
           <p>Aquí va el módulo de {seccion?.toLowerCase()} (próximamente).</p>
         )}
       </main>

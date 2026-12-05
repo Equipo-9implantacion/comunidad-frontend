@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import {
-  getVocerias, getUsuarios, crearUsuario, cambiarActivo, cambiarVoceria,
+  getVocerias, getCalles, getUsuarios, crearUsuario, cambiarActivo, cambiarVoceria,
 } from '../services/api';
 
-const VACIO = { usuario: '', clave: '', rol: 'vocero', id_voceria: '' };
+const VACIO = { usuario: '', clave: '', rol: 'vocero', id_voceria: '', id_calle: '' };
 
 export default function UsuariosAdmin() {
   const [lista, setLista] = useState([]);
   const [vocerias, setVocerias] = useState([]);
+  const [calles, setCalles] = useState([]);
   const [form, setForm] = useState(VACIO);
   const [msg, setMsg] = useState('');
 
@@ -16,6 +17,7 @@ export default function UsuariosAdmin() {
   useEffect(() => {
     cargar();
     getVocerias().then(setVocerias);
+    getCalles().then(d => Array.isArray(d) && setCalles(d));
   }, []);
 
   const cambiar = e => setForm({ ...form, [e.target.name]: e.target.value });
@@ -58,12 +60,20 @@ export default function UsuariosAdmin() {
           <option value="administrador">Administrador</option>
         </select>
         {form.rol === 'vocero' && (
-          <select name="id_voceria" value={form.id_voceria} onChange={cambiar} required>
-            <option value="">Elige su vocería</option>
-            {vocerias.map(v => (
-              <option key={v.id_voceria} value={v.id_voceria}>{v.nombre}</option>
-            ))}
-          </select>
+          <>
+            <select name="id_voceria" value={form.id_voceria} onChange={cambiar} required>
+              <option value="">Elige su vocería</option>
+              {vocerias.map(v => (
+                <option key={v.id_voceria} value={v.id_voceria}>{v.nombre}</option>
+              ))}
+            </select>
+            <select name="id_calle" value={form.id_calle} onChange={cambiar} required>
+              <option value="">Elige su calle</option>
+              {calles.map(c => (
+                <option key={c.id_calle} value={c.id_calle}>{c.nombre}</option>
+              ))}
+            </select>
+          </>
         )}
         <button type="submit">Crear usuario</button>
         {msg && <span className="com-msg">{msg}</span>}
@@ -77,16 +87,19 @@ export default function UsuariosAdmin() {
               <span className="com-tag">{u.rol}</span>
               <strong>{u.usuario}</strong>
               {u.rol === 'vocero' ? (
-                <select
-                  value={u.id_voceria || ''}
-                  onChange={e => reasignar(u.id_usuario, e.target.value)}
-                >
-                  {vocerias.map(v => (
-                    <option key={v.id_voceria} value={v.id_voceria}>{v.nombre}</option>
-                  ))}
-                </select>
+                <>
+                  <select
+                    value={u.id_voceria || ''}
+                    onChange={e => reasignar(u.id_usuario, e.target.value)}
+                  >
+                    {vocerias.map(v => (
+                      <option key={v.id_voceria} value={v.id_voceria}>{v.nombre}</option>
+                    ))}
+                  </select>
+                  <small>Calle: {u.calle || 'sin calle'}</small>
+                </>
               ) : (
-                <small>Ve todas las vocerías</small>
+                <small>Ve todas las vocerías y calles</small>
               )}
             </div>
             <button

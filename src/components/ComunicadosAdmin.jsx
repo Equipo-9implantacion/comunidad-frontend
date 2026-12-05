@@ -3,13 +3,15 @@ import {
   getVocerias, getMisComunicados, crearComunicado, borrarComunicado,
 } from '../services/api';
 
+const VACIO = {
+  titulo: '', contenido: '', fecha_actividad: '', id_voceria: '', urgente: false,
+};
+
 export default function ComunicadosAdmin() {
   const rol = localStorage.getItem('rol');
   const [lista, setLista] = useState([]);
   const [vocerias, setVocerias] = useState([]);
-  const [form, setForm] = useState({
-    titulo: '', contenido: '', fecha_actividad: '', id_voceria: '',
-  });
+  const [form, setForm] = useState(VACIO);
   const [msg, setMsg] = useState('');
 
   const cargar = () => getMisComunicados().then(d => Array.isArray(d) && setLista(d));
@@ -26,7 +28,7 @@ export default function ComunicadosAdmin() {
     setMsg('');
     const r = await crearComunicado(form);
     if (r.ok) {
-      setForm({ titulo: '', contenido: '', fecha_actividad: '', id_voceria: '' });
+      setForm(VACIO);
       setMsg('Publicado ✔');
       cargar();
     } else {
@@ -62,6 +64,12 @@ export default function ComunicadosAdmin() {
         <input type="date" name="fecha_actividad" value={form.fecha_actividad}
                onChange={cambiar} required />
 
+        <label className="com-check">
+          <input type="checkbox" checked={form.urgente}
+                 onChange={e => setForm({ ...form, urgente: e.target.checked })} />
+          ⚠ Evento especial (urgente): se muestra destacado en la página de inicio
+        </label>
+
         <button type="submit">Publicar</button>
         {msg && <span className="com-msg">{msg}</span>}
       </form>
@@ -72,7 +80,10 @@ export default function ComunicadosAdmin() {
         {lista.map(c => (
           <div key={c.id_comunicado} className="com-item">
             <div>
-              <span className="com-tag">{c.voceria}</span>
+              <span>
+                <span className="com-tag">{c.voceria}</span>
+                {c.urgente && <span className="com-tag tag-rojo">⚠ Urgente</span>}
+              </span>
               <strong>{c.titulo}</strong>
               <small>
                 {c.fecha_actividad

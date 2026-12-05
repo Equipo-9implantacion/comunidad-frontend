@@ -4,6 +4,13 @@ const cabeceras = () => ({
   'Content-Type': 'application/json',
   Authorization: `Bearer ${localStorage.getItem('token')}`,
 });
+const get = (ruta) => fetch(`${API}${ruta}`, { headers: cabeceras() }).then(r => r.json());
+const enviar = (ruta, metodo, datos) =>
+  fetch(`${API}${ruta}`, {
+    method: metodo,
+    headers: cabeceras(),
+    body: datos ? JSON.stringify(datos) : undefined,
+  }).then(r => r.json());
 
 export const getVocerias = () => fetch(`${API}/vocerias`).then(r => r.json());
 
@@ -18,38 +25,26 @@ export const login = (usuario, clave) =>
     body: JSON.stringify({ usuario, clave }),
   }).then(r => r.json());
 
-export const getMisComunicados = () =>
-  fetch(`${API}/panel/comunicados`, { headers: cabeceras() }).then(r => r.json());
+export const getMisComunicados = () => get('/panel/comunicados');
+export const crearComunicado = (datos) => enviar('/comunicados', 'POST', datos);
+export const borrarComunicado = (id) => enviar(`/comunicados/${id}`, 'DELETE');
 
-export const crearComunicado = (datos) =>
-  fetch(`${API}/comunicados`, {
-    method: 'POST',
-    headers: cabeceras(),
-    body: JSON.stringify(datos),
-  }).then(r => r.json());
-
-export const borrarComunicado = (id) =>
-  fetch(`${API}/comunicados/${id}`, { method: 'DELETE', headers: cabeceras() })
-    .then(r => r.json());
-
-// ===== Usuarios (solo admin) =====
-export const getUsuarios = () =>
-  fetch(`${API}/usuarios`, { headers: cabeceras() }).then(r => r.json());
-
-export const crearUsuario = (datos) =>
-  fetch(`${API}/usuarios`, {
-    method: 'POST',
-    headers: cabeceras(),
-    body: JSON.stringify(datos),
-  }).then(r => r.json());
-
-export const cambiarActivo = (id) =>
-  fetch(`${API}/usuarios/${id}/activo`, { method: 'PATCH', headers: cabeceras() })
-    .then(r => r.json());
-
+export const getUsuarios = () => get('/usuarios');
+export const crearUsuario = (datos) => enviar('/usuarios', 'POST', datos);
+export const cambiarActivo = (id) => enviar(`/usuarios/${id}/activo`, 'PATCH');
 export const cambiarVoceria = (id, id_voceria) =>
-  fetch(`${API}/usuarios/${id}/voceria`, {
-    method: 'PATCH',
-    headers: cabeceras(),
-    body: JSON.stringify({ id_voceria }),
-  }).then(r => r.json());
+  enviar(`/usuarios/${id}/voceria`, 'PATCH', { id_voceria });
+
+export const getCalles = () => get('/calles');
+export const crearCalle = (datos) => enviar('/calles', 'POST', datos);
+export const getViviendas = (calle) => get(`/censo/viviendas?calle=${calle || ''}`);
+export const crearVivienda = (datos) => enviar('/censo/viviendas', 'POST', datos);
+export const getHabitantes = (vivienda) => get(`/censo/habitantes?vivienda=${vivienda}`);
+export const crearHabitante = (datos) => enviar('/censo/habitantes', 'POST', datos);
+export const getServicios = (vivienda) => get(`/servicios?vivienda=${vivienda}`);
+export const crearServicio = (datos) => enviar('/servicios', 'POST', datos);
+export const getNecesidades = (vivienda) => get(`/necesidades?vivienda=${vivienda}`);
+export const crearNecesidad = (datos) => enviar('/necesidades', 'POST', datos);
+export const cambiarEstadoNecesidad = (id) => enviar(`/necesidades/${id}/estado`, 'PATCH');
+export const getDashboard = () => get('/dashboard');
+export const getAvisos = () => fetch(`${API}/avisos`).then(r => r.json());
